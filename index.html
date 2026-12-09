@@ -160,27 +160,47 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-card .icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      background: #f1dfd5;
-      color: #3b2720;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      margin-bottom: 22px;
-    }
-
     .hero-card h2 {
-      margin: 0 0 10px;
-      font-size: 28px;
+      margin: 0 0 18px;
+      font-size: 24px;
     }
 
-    .hero-card p {
-      margin: 0;
-      color: var(--muted);
+    .featured-app, .product-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
     }
+
+    .featured-app {
+      text-decoration: none;
+    }
+
+    .featured-app + .featured-app {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .featured-app:hover strong { text-decoration: underline; }
+
+    .featured-app span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .app-icon {
+      display: block;
+      width: clamp(56px, 16vw, 80px);
+      height: auto;
+      flex: none;
+      border-radius: 20%;
+      box-shadow: var(--shadow);
+    }
+
+    .product { scroll-margin-top: 110px; }
+
 
     section {
       padding: 72px 0;
@@ -305,14 +325,23 @@
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="icon" aria-hidden="true">✓</div>
-          <h2>Warranty Wallet</h2>
-          <p>
-            Keep warranties, receipts, documents, photos and expiration reminders
-            organized in one place.
-          </p>
-        </div>
+        <aside class="hero-card" aria-labelledby="featured-apps-title">
+          <h2 id="featured-apps-title">Apps</h2>
+          <a class="featured-app" href="#warranty-wallet">
+            <img class="app-icon" src="warranty-wallet/icon.png" width="80" height="80" alt="">
+            <div>
+              <strong>Warranty Wallet</strong>
+              <span>Warranties and receipts</span>
+            </div>
+          </a>
+          <a class="featured-app" href="#subtrack">
+            <img class="app-icon" src="subtrack/icon.png" width="80" height="80" alt="">
+            <div>
+              <strong>SubTrack</strong>
+              <span>Subscriptions and renewals</span>
+            </div>
+          </a>
+        </aside>
       </section>
 
       <section id="apps">
@@ -321,13 +350,16 @@
           Small utilities designed to be clear, useful and respectful of your data.
         </p>
 
-        <article class="product">
-          <div>
-            <h3>Warranty Wallet</h3>
-            <p>
-              Track product warranties, store supporting documents, set reminders,
-              and create encrypted backups for moving your data to a new phone.
-            </p>
+        <article class="product" id="warranty-wallet">
+          <div class="product-info">
+            <img class="app-icon" src="warranty-wallet/icon.png" width="80" height="80" alt="">
+            <div>
+              <h3>Warranty Wallet</h3>
+              <p>
+                Track product warranties, store supporting documents, set reminders,
+                and create encrypted backups for moving your data to a new phone.
+              </p>
+            </div>
           </div>
 
           <div class="product-links">
@@ -336,10 +368,13 @@
           </div>
         </article>
 
-        <article class="product">
-          <div>
-            <h3>SubTrack</h3>
-            <p>Track subscriptions, get renewal and trial reminders, and manage recurring expenses.</p>
+        <article class="product" id="subtrack">
+          <div class="product-info">
+            <img class="app-icon" src="subtrack/icon.png" width="80" height="80" alt="">
+            <div>
+              <h3>SubTrack</h3>
+              <p>Track subscriptions, get renewal and trial reminders, and manage recurring expenses.</p>
+            </div>
           </div>
 
           <div class="product-links">
